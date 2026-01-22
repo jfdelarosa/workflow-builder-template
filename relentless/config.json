@@ -1,0 +1,82 @@
+{
+  "defaultAgent": "auto",
+  "agents": {
+    "claude": {
+      "dangerouslyAllowAll": true
+    },
+    "amp": {
+      "dangerouslyAllowAll": true
+    },
+    "gemini": {
+      "dangerouslyAllowAll": true
+    }
+  },
+  "routing": {
+    "rules": [],
+    "default": "claude"
+  },
+  "fallback": {
+    "enabled": true,
+    "priority": [
+      "claude",
+      "codex",
+      "amp",
+      "opencode",
+      "gemini"
+    ],
+    "autoRecovery": true,
+    "retryDelay": 2000
+  },
+  "execution": {
+    "maxIterations": 20,
+    "iterationDelay": 2000,
+    "timeout": 600000
+  },
+  "prompt": {
+    "path": "prompt.md"
+  },
+  "autoMode": {
+    "enabled": false,
+    "defaultMode": "good",
+    "fallbackOrder": [
+      "claude",
+      "codex",
+      "droid",
+      "opencode",
+      "amp",
+      "gemini"
+    ],
+    "modeModels": {
+      "simple": "haiku-4.5",
+      "medium": "sonnet-4.5",
+      "complex": "opus-4.5",
+      "expert": "opus-4.5"
+    },
+    "review": {
+      "promptUser": true,
+      "defaultMode": "good",
+      "microTasks": [
+        "typecheck",
+        "lint",
+        "test",
+        "security",
+        "quality",
+        "docs"
+      ],
+      "maxRetries": 3
+    },
+    "escalation": {
+      "enabled": true,
+      "maxAttempts": 3,
+      "escalationPath": {
+        "haiku-4.5": "sonnet-4.5",
+        "sonnet-4.5": "opus-4.5",
+        "gpt-5.2-low": "gpt-5.2-medium",
+        "gpt-5.2-medium": "gpt-5.2-high",
+        "gpt-5.2-high": "gpt-5.2-xhigh",
+        "grok-code-fast-1": "gpt-5.2-low",
+        "gemini-3-flash": "gemini-3-pro"
+      }
+    }
+  }
+}
